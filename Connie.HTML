@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf8"/>
+        <title>HTMlLiveCode</title>
+        <link rel="stylesheet" href="assets.HTML/img-style.css">
+        <link rel="stylesheet" href="CSS TEST.HTML/style.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">   
+     
+    </head>
+    <body class="center-content">
+      <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="ConnieBio.HTML">Journey</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">ConnieBio.HTML</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Photo Gallery</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+            <h6>Connie's Portfolio</h6>
+            <div>
+                <p>Professional * <a href="ConnieBio.HTML">About Me </a>* Contact</p>
+            </div>
+            <div>
+
+   <!-- Connie's Vibe --> 
+            
+            <h2>Connie's Vibe</h2>
+            <p><strong>Music is a Great Outlet!</strong></p>
+            <p>One song that helps me to relax is <a href="https://www.youtube.com/watch?v=hfih2Z1L4Zw" ><strong>Mfinity, 'The Right Place'</strong> (I  do not own the rights to this video or song)</a>.<br>
+            I have always believed that music is a master storyteller, and this song tells a story of finding 
+            peace and comfort in the right place. Songs have a way of resonating who we are inside and out.</p><br>
+            <iframe width="250" height="250" src="https://www.youtube.com/embed/hfih2Z1L4Zw?list=RDhfih2Z1L4Zw" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+                
+
+                 <!-- Main Quote Container -->
+    <div id="app" class="w-full max-w-lg bg-white rounded-xl shadow-2xl p-8 md:p-10 border-t-8 border-blue-500 transform transition duration-500 hover:scale-[1.01]">
+        
+        <h1 class="text-3xl font-extrabold text-gray-800 mb-6 text-center">Daily Inspiration</h1>
+
+        <!-- Quote Display Area -->
+        <blockquote class="text-xl italic text-gray-600 border-l-4 border-blue-400 pl-4 py-2 mb-6 min-h-[100px] flex flex-col justify-center transition-all duration-700 ease-in-out">
+            <p id="quote-text" class="text-2xl font-semibold leading-relaxed">
+                The only way to do great work is to love what you do.
+            </p>
+            <footer id="quote-author" class="mt-4 text-right text-gray-500 font-medium text-lg">
+                — Steve Jobs
+            </footer>
+        </blockquote>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4">
+            
+            <button id="generate-btn" class="flex-1 btn-primary bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 shadow-md transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                Generate New Quote
+            </button>
+            
+            <button id="copy-btn" class="flex-1 flex items-center justify-center bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-3 px-6 rounded-lg transition duration-300 shadow-sm transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-gray-400">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m-2 4h-2M8 9h2l3 3m-3 0h3m-3 0v3m-2 4h-2a2 2 0 01-2-2V7a2 2 0 012-2h2"></path></svg>
+                Copy to Clipboard
+            </button>
+        </div>
+    </div>
+    <!-- Message Box for copy confirmation -->
+    <div id="message-box" class="message-box fixed bottom-6 left-1/2 -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-full shadow-lg opacity-0 pointer-events-none">
+        Copied to clipboard!
+    </div>
+</div>
+        <div>
+            <h2><strong>Other Ways to Relax</strong></h2>
+            <h3>What are some other ways to relax?</h3>
+        </div>
+    </div>
+    <script>
+        // Array of inspirational quotes
+        const quotes = [
+            { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+            { text: "Strive not to be a success, but rather to be of value.", author: "Albert Einstein" },
+            { text: "The mind is everything. What you think you become.", author: "Buddha" },
+            { text: "Eighty percent of success is showing up.", author: "Woody Allen" },
+            { text: "Your time is limited, so don't waste it living someone else's life.", author: "Steve Jobs" },
+            { text: "The best way to predict the future is to create it.", author: "Peter Drucker" },
+            { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+            { text: "Innovation distinguishes between a leader and a follower.", author: "Steve Jobs" },
+            { text: "If you are not willing to risk the usual, you will have to settle for the ordinary.", author: "Jim Rohn" },
+            { text: "Do not wait to strike till the iron is hot; but make the iron hot by striking.", author: "William Butler Yeats" }
+        ];
+
+        let lastQuoteIndex = -1;
+
+        const quoteText = document.getElementById('quote-text');
+        const quoteAuthor = document.getElementById('quote-author');
+        const generateBtn = document.getElementById('generate-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const messageBox = document.getElementById('message-box');
+
+        /**
+         * Selects a random quote that is different from the last one displayed.
+         */
+        function getRandomQuote() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * quotes.length);
+            } while (randomIndex === lastQuoteIndex && quotes.length > 1);
+            lastQuoteIndex = randomIndex;
+            return quotes[randomIndex];
+        }
+
+        /**
+         * Updates the UI with a new quote.
+         */
+        function displayNewQuote() {
+            const quote = getRandomQuote();
+            quoteText.textContent = quote.text;
+            quoteAuthor.textContent = '— ' + quote.author;
+        }
+
+        /**
+         * Copies the current quote to the clipboard.
+         */
+        function copyToClipboard() {
+            const textToCopy = quoteText.textContent + '\n' + quoteAuthor.textContent;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                messageBox.style.opacity = '1';
+                messageBox.style.pointerEvents = 'auto';
+                setTimeout(() => {
+                    messageBox.style.opacity = '0';
+                    messageBox.style.pointerEvents = 'none';
+                }, 2000);
+            });
+        }
+
+        generateBtn.addEventListener('click', displayNewQuote);
+        copyBtn.addEventListener('click', copyToClipboard);
+
+        // Display initial quote on page load
+        displayNewQuote();
+    </script>    
+        
+        </div>
+         <footer style="background: rgba(140, 131, 179, 0.85); color: #0f1c75; text-align: center; padding: 20px 0; font-size: 1.2em; margin-top: 40px; border-top: 2px solid #81d4fa;">
+            <div>Contact: Consuelo "Connie" Edwards</div>
+            <div>Email: <a href="mailto:cedwards@icstars.org *OR* connie.cedo@icloud.com" style="color: #0d5149; text-decoration: underline;">cedwards@icstars.org *OR* connie.cedo@icloud.com</a></div>
+            <div>Phone: (816)550-4813</div>
+            <div>LinkedIn: <a href="https://www.linkedin.com/in/connieedwards" style="color: #0d5149; text-decoration: underline;" target="_blank">linkedin.com/in/connieedwards</a></div>
+       <href src="https://hihello.com/p/ddc9080f-5b22-4fe9-ac4d-f259615e1f07" alt="QR Code" style="width: 75px; height: 75px; margin-top: 10px;">
+        </footer>
+        
+    </body>
+</html>

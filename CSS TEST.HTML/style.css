@@ -1,0 +1,66 @@
+.info{
+    color:darkcyan;
+    font-size:20px;
+    font-style:italic;
+}   /* gstyle.css */
+ 
+/* Base styles */
+body {
+  margin: 0;
+  padding: 20px;
+  background-color: #000;
+  font-family: sans-serif;
+  color: #fff;
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: url('../assets.HTML/Connie Nov 10.jpg') no-repeat center center/cover;
+  opacity: 0.15;
+  z-index: -1;
+}
+ 
+/* Flexbox gallery container */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+}
+ 
+/* Image styling */
+.gallery img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: grayscale(100%);
+}
+ 
+/* Hover effect */
+.gallery img:hover {
+  transform: scale(1.05);
+  filter: grayscale(0%);
+}
+ 
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .gallery {
+    gap: 6px;
+  }
+ 
+  .gallery img {
+    max-width: 100%;
+  }
+}
+ 

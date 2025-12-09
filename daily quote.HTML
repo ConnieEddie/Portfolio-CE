@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspirational Quote Generator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for background gradient and font */
+        body {
+            font-family: 'Inter', Verdana;
+            background: linear-gradient(135deg, #5b44d2 0%, #07e6ea 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Style for the button hover effect */
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.5), 0 4px 6px -2px rgba(59, 130, 246, 0.1);
+        }
+        /* Message box animation */
+        .message-box {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- Main Quote Container -->
+    <div id="app" class="w-full max-w-lg bg-white rounded-xl shadow-2xl p-8 md:p-10 border-t-8 border-blue-500 transform transition duration-500 hover:scale-[1.01]">
+        
+        <h1 class="text-3xl font-extrabold text-gray-800 mb-6 text-center">Daily Inspiration</h1>
+
+        <!-- Quote Display Area -->
+        <blockquote class="text-xl italic text-gray-600 border-l-4 border-blue-400 pl-4 py-2 mb-6 min-h-[100px] flex flex-col justify-center transition-all duration-700 ease-in-out">
+            <p id="quote-text" class="text-2xl font-semibold leading-relaxed">
+                The only way to do great work is to love what you do.
+            </p>
+            <footer id="quote-author" class="mt-4 text-right text-gray-500 font-medium text-lg">
+                — Steve Jobs
+            </footer>
+        </blockquote>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4">
+            
+            <button id="generate-btn" class="flex-1 btn-primary bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 shadow-md transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                Generate New Quote
+            </button>
+            
+            <button id="copy-btn" class="flex-1 flex items-center justify-center bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-3 px-6 rounded-lg transition duration-300 shadow-sm transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-gray-400">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m-2 4h-2M8 9h2l3 3m-3 0h3m-3 0v3m-2 4h-2a2 2 0 01-2-2V7a2 2 0 012-2h2"></path></svg>
+                Copy to Clipboard
+            </button>
+        </div>
+    </div>
+
+    <!-- Message Box for copy confirmation -->
+    <div id="message-box" class="message-box fixed bottom-6 left-1/2 -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-full shadow-lg opacity-0 pointer-events-none">
+        Copied to clipboard!
+    </div>
+
+    <script>
+        // Array of inspirational quotes
+        const quotes = [
+            { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+            { text: "Strive not to be a success, but rather to be of value.", author: "Albert Einstein" },
+            { text: "The mind is everything. What you think you become.", author: "Buddha" },
+            { text: "Eighty percent of success is showing up.", author: "Woody Allen" },
+            { text: "Your time is limited, so don't waste it living someone else's life.", author: "Steve Jobs" },
+            { text: "The best way to predict the future is to create it.", author: "Peter Drucker" },
+            { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+            { text: "Innovation distinguishes between a leader and a follower.", author: "Steve Jobs" },
+            { text: "If you are not willing to risk the usual, you will have to settle for the ordinary.", author: "Jim Rohn" },
+            { text: "Do not wait to strike till the iron is hot; but make the iron hot by striking.", author: "William Butler Yeats" }
+        ];
+
+        let lastQuoteIndex = -1;
+
+        const quoteText = document.getElementById('quote-text');
+        const quoteAuthor = document.getElementById('quote-author');
+        const generateBtn = document.getElementById('generate-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const messageBox = document.getElementById('message-box');
+
+        /**
+         * Selects a random quote that is different from the last one displayed.
+         */
+        function getRandomQuote() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * quotes.length);
+            } while (randomIndex === lastQuoteIndex && quotes.length > 1);
+            lastQuoteIndex = randomIndex;
+            return quotes[randomIndex];
+        }
+
+        /**
+         * Updates the UI with a new quote.
+         */
+        function displayNewQuote() {
+            const quote = getRandomQuote();
+            
+            // Apply a slight fade out effect before changing content
+            quoteText.style.opacity = '0';
+            quoteAuthor.style.opacity = '0';
+
+            // Wait briefly then update content and fade in
+            setTimeout(() => {
+                quoteText.textContent = quote.text;
+                quoteAuthor.textContent = `— ${quote.author}`;
+                quoteText.style.opacity = '1';
+                quoteAuthor.style.opacity = '1';
+            }, 300); // 300ms delay matches transition duration
+        }
+
+        /**
+         * Copies the current quote and author to the clipboard.
+         */
+        function copyQuote() {
+            const textToCopy = `${quoteText.textContent}\n${quoteAuthor.textContent}`;
+            
+            // Fallback for clipboard access in iFrame/sandbox environments
+            try {
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = textToCopy;
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextArea);
+                showMessage("Copied to clipboard!");
+            } catch (err) {
+                console.error('Could not copy text: ', err);
+                showMessage("Failed to copy.", true);
+            }
+        }
+
+        /**
+         * Shows a temporary confirmation message box.
+         * @param {string} message - The message to display.
+         * @param {boolean} isError - If true, displays an error style.
+         */
+        function showMessage(message, isError = false) {
+            messageBox.textContent = message;
+            
+            // Reset classes
+            messageBox.classList.remove('bg-green-500', 'bg-red-500', 'opacity-100');
+            messageBox.classList.add(isError ? 'bg-red-500' : 'bg-green-500');
+
+            // Show message
+            messageBox.classList.add('opacity-100', 'translate-y-0');
+            messageBox.classList.remove('opacity-0');
+
+            // Hide message after 2 seconds
+            setTimeout(() => {
+                messageBox.classList.remove('opacity-100');
+                messageBox.classList.add('opacity-0');
+            }, 2000);
+        }
+
+        // --- Event Listeners and Initialization ---
+
+        generateBtn.addEventListener('click', displayNewQuote);
+        copyBtn.addEventListener('click', copyQuote);
+
+        // Initialize with the first quote
+        window.onload = () => {
+             // Ensure the initial quote is set when the page loads
+             displayNewQuote(); 
+        };
+    </script>
+</body>
+</html>
+

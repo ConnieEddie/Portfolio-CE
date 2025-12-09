@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional</title>
+  <style>
+    :root {
+      --primary: #1a237e;
+      --accent: #8c83b3;
+      --text-dark: #0f1c75;
+      --text-accent: #0d5149;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f7f8fc;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header nav a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .container {
+      padding: 40px;
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    @media (min-width: 900px) {
+      .container {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .content-section h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.6rem;
+    }
+
+    .content-section p {
+      font-size: 1.05rem;
+      color: #444;
+    }
+
+    .sidebar img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      opacity: 0.50;
+      position: relative;
+      z-index: 0;
+    }
+
+    .resume-link {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    footer {
+      background: var(--accent);
+      color: var(--text-dark);
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 60px;
+      border-top: 3px solid #81d4fa;
+    }
+
+    footer a {
+      color: var(--text-accent);
+      font-weight: 600;
+    }
+
+    footer img {
+      margin-top: 15px;
+      width: 90px;
+      height: 90px;
+    }
+      /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-wrap: nowrap;
+      }
+      nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: var(--primary);
+        padding: 20px 0;
+      }
+      body.nav-open nav {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Professional Profile</h2>
+  <button class="menu-toggle" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <nav>
+    <a href="Home.html">Home</a>
+    <a href="About-Me.html">About Me</a>
+    <a href="Professional.html">Professional</a>
+    <a href="assets/Two_Column_Resume.pdf" target="_blank">Resume</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="content-section">
+    <h3>Personal Value Statement</h3>
+    <p>
+      I bring value to any team because I see things in a mature manner, past the frivolous. 
+      I have the ability to use the voice of wisdom in just about any situation. I belong in tech because I have always had an interest in how the unseen works. My journey has prepared me to be more confident in my abilities to learn and grow. Even when I doubt myself, I remember my "WHY?" I see it as building confidence by being persistent, avoiding laziness, and completing my tasks.
+    </p>
+
+    <h3>Why I Belong in Tech</h3>
+    <p>
+      I belong in tech because I am passionate about leveraging technology to solve real-world problems and drive innovation. My background in diverse industries equips me with the skills to understand user needs, analyze data, and translate complex requirements into actionable solutions. I thrive in collaborative environments where I can contribute to cross-functional teams, bringing diverse perspectives together to create impactful products.
+    </p>
+
+    <a class="resume-link" href="assets/Two_Column_Resume.pdf" target="_blank">Download My Two‑Column Resume</a>
+  </div>
+
+  <div class="sidebar">
+    <img src="Connie's Profile\assets.HTML\MayorsXmas2024.jpg" alt="Profile Image" />
+  </div>
+
+  <div class="content-section">
+    <h3>Two-Column Resume</h3>
+    <p><strong>Professional Summary</strong><br>
+    Versatile professional with experience in product design, project management, sales, data entry, and customer service. Known for strong communication, teamwork, and problem‑solving skills. Proficient in mechanical assembly, troubleshooting, and quality assurance. Adaptable and dependable with a strong work ethic and ability to thrive in fast‑paced environments.</p>
+
+    <p><strong>Core Skills</strong><br>
+    • Mechanical Assembly & Troubleshooting<br>
+    • Customer Service & Order Management<br>
+    • Quality Assurance & Compliance<br>
+    • Project Coordination & Reporting<br>
+    • Inventory & Materials Management<br>
+    • Team Leadership & Training<br>
+    • Developed and Implemented Training Procedures for Non-Profit Organizations</p>
+
+    <p><strong>IT Skills</strong><br>
+    • HTML, CSS, JavaScript, C#<br>
+    • GitHub & Version Control<br>
+    • Visual Studio & IDEs<br>
+    • Web Development & UI Design<br>
+    • Software Debugging & Testing<br>
+    • Online Learning Platforms (Pluralsight)<br>
+    • Technical Documentation & Collaboration<br>
+    • Project Coordination & Communication<br>
+    • Data Analysis & Reporting</p>
+
+    <p><strong>Education</strong><br>
+    High School Diploma | Bishop Ward – Kansas City, KS | Jun 1990<br>
+    Current Student | I C Stars KC</p>
+
+    <p><strong>Professional Experience</strong></p>
+
+    <p><strong>Intern | Kansas City, MO | Sept 2025 – Current</strong><br>
+    Client Liaison for CJ&M. As a group we are revamping an existing website to add more features and security.</p>
+
+    <p><strong>Store Manager | Raytown, MO | Apr 2022 – May 2023</strong><br>
+    – P&L Management, Inventory Control, Team Leadership, Customer Service (B2B and B2C), and Operations Efficiency.<br>
+    – Directed full operational cycle, expense control, and compliance with corporate policies.<br>
+    – Supervised a team of 15 associates and drivers, ensuring operational tasks and service standards daily.</p>
+
+    <p><strong>Production Assembler | Ford Motor Company – Claycomo, MO | May 2014 – Dec 2022</strong><br>
+    – Delivered vehicle parts across plant departments and ensured readiness for customer use.<br>
+    – Installed, aligned, and fitted assembly components using engineering drawings.<br>
+    – Applied knowledge of mechanical hardware including rivets and fasteners.<br>
+    – Inspected parts for quality and adhered to safety protocols.</p>
+
+    <p><strong>Sr. Access Representative | CenturyLink – Century, KS | Aug 2013 – Apr 2014</strong><br>
+    – Managed daily order entry and coordinated with logistics for timely delivery.<br>
+    – Resolved customer inquiries and improved satisfaction through proactive support.<br>
+    – Advocated for improved product availability and delivery processes.</p>
+
+    <p><strong>Owner Operator | Jan-Pro Commercial Cleaning – Overland Park, KS | Feb 2010 – Dec 2022</strong><br>
+    – Supervised cleaning staff and ensured compliance with OSHA, HAZMAT, and other regulations.<br>
+    – Managed inventory, trained staff, and handled complaints and corrective actions.<br>
+    – Prepared departmental reports and maintained equipment.</p>
+    <p>
+      <strong>Summary:</strong> Replace with your resume summary.<br><br>
+      <strong>Skills:</strong> Replace with your skills section.<br><br>
+      <strong>Experience:</strong> Replace with job experience.<br><br>
+      <strong>Education:</strong> Replace with education details.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <div>Contact: Consuelo "Connie" Edwards</div>
+  <div>Email: <a href="mailto:cedwards@icstars.org">cedwards@icstars.org</a> OR <a href="mailto:connie.cedo@icloud.com">connie.cedo@icloud.com</a></div>
+  <div>Phone: (816) 550-4813</div>
+  <div>LinkedIn: <a href="https://www.linkedin.com/in/consuelo-edwards-55a645394/" target="_blank">linkedin.com/in/connieedwards</a></div>
+  <img src="https://hihello.com/p/ddc9080f-5b22-4fe9-ac4d-f259615e1f07" alt="QR Code" />
+</footer>
+
+</body>
+</html>
